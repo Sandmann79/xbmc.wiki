@@ -120,9 +120,9 @@ Depending on the OS you’re currently using, you can find the appropriate logs 
 The addons cache/settings files can be found here:
 
 ```
-%AppData%\Kodi\userdata/addon_data/<addonName>/
-~/.kodi/userdata/addon_data/<addonName>/
-/storage/.kodi/userdata/addon_data/<addonName>/
+%AppData%\Kodi\userdata\addon_data\<addonName>
+~/.kodi/userdata/addon_data/<addonName>
+/storage/.kodi/userdata/addon_data/<addonName>
 ```
 
 For example, `Amazon VOD` cache files for PrimeVideo (`PVCatalog<MarkedID>.pvcp` and `PVVideoData<MarketID>.pvdp`) can be found inside `~/.kodi/userdata/addon_data/plugin.video.amazon-test/`, or the relative path appropriate to your OS.
