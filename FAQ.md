@@ -1,8 +1,9 @@
 # Frequently answered questions
 
-Legal:
+Legal and security:
 * [Disclaimer message within the Addons](#disclaimer-message-in-the-addons)
 * [Code licences](#what-are-the-code-licences-for-the-addons)
+* [Can I trust this addon with the Amazon credentials?](#can-i-trust-this-addon-with-the-amazon-credentials)
 
 Subtitles:
 * [Where are my subtitles?](#how-can-i-select-the-appropriate-subtitles--where-are-my-subtitles)
@@ -34,6 +35,12 @@ The disclaimer “_Some parts of this addon may not be legal in your country of 
 ## What are the code licences for the addons?
 
 The license for each of the addon can be found described inside their respective `addon.xml`. Currently, both `Amazon` and `Amazon VOD` are licensed under a [GPL2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html), while the main repository is not open source.
+
+## Can I trust this addon with the Amazon credentials?
+
+The safety of the `Amazon` and `Amazon VOD` addons are comparable to that of a browser on an _uncompromised machine_. Unless you _specifically choose to store your credentials_ (disabled by default), once logged in they’re forgotten and only the session cookies are stored, just like any browser. If your machine _is_ compromised, then the addon is just as vulnerable as any other software running.
+
+If you want to check for yourself, the credentials management is done within the `LogIn` function inside [common.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon/resources/lib/common.py) (`Amazon`) and [network.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/network.py) (`Amazon VOD`).
 
 ## How can I select the appropriate subtitles? / Where are my subtitles?
 
