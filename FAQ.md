@@ -4,6 +4,7 @@ Legal and security:
 * [Disclaimer message within the Addons](#disclaimer-message-in-the-addons)
 * [Code licences](#what-are-the-code-licences-for-the-addons)
 * [Can I trust this addon with the Amazon credentials?](#can-i-trust-this-addon-with-the-amazon-credentials)
+* [Disabling SSL certificate validation](#i-can-see-disable-ssl-certificate-validation-inside-the-addon-settings-should-i-turn-it-on)
 
 Subtitles:
 * [Where are my subtitles?](#how-can-i-select-the-appropriate-subtitles--where-are-my-subtitles)
@@ -23,6 +24,7 @@ Amazon addon features:
 * [Why can’t I find feature X in Amazon VOD using PrimeVideo?](#why-cant-i-find-feature-x-in-amazon-vod-using-primevideo)
 
 Log and cache file locations:
+* [Debug logging](#what-is-debug-logging--how-can-i-enable-debug-logging-in-kodi)
 * [Where are Kodi’s logs?](#where-are-kodis-logs--where-are-the-addons-cache-files)
 * [Where are the addon’s cache files?](#where-are-kodis-logs--where-are-the-addons-cache-files)
 
@@ -41,6 +43,14 @@ The license for each of the addon can be found described inside their respective
 The safety of the `Amazon` and `Amazon VOD` addons are comparable to that of a browser on an _uncompromised machine_. Unless you _specifically choose to store your credentials_ (disabled by default), once logged in they’re forgotten and only the session cookies are stored, just like any browser. If your machine _is_ compromised, then the addon is just as vulnerable as any other software running.
 
 If you want to check for yourself, the credentials management is done within the `LogIn` function inside [common.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon/resources/lib/common.py) (`Amazon`) and [network.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/network.py) (`Amazon VOD`).
+
+## I can see `Disable SSL certificate validation` inside the addon settings, should I turn it on?
+
+**No**. **Just don’t**. Disabling SSL certificate validation is a terrible and potentially disastrous security vulnerability. It is only present in the addon to help developers analyze the traffic generated and received by the addon itself. In fact, if you find various warnings and messages in [Kodi logs](#where-are-kodis-logs--where-are-the-addons-cache-files) about disabled certificate validations, find the addon culprit of this and remove it from your system altogether, if the certificate validation can't be re-enabled.
+
+For visual reference, make sure that inside `Amazon VOD` the option is **always** turned **off**:
+
+![SSL validation](https://user-images.githubusercontent.com/284077/50729441-d1ab8e00-1139-11e9-8e56-f87f1dd6d4e3.png)
 
 ## How can I select the appropriate subtitles? / Where are my subtitles?
 
@@ -102,6 +112,12 @@ There have been a number of issues around Amazon and geo-provided content. A few
 ## Can I watch Amazon Channels?
 
 The API used by the addons currently do not support Amazon Channels. Live channels can be reproduced however, and if they’re not already included in the lists can be added upon request.
+
+## What is debug logging? / How can I enable debug logging in Kodi?
+
+Debug logging provide additional information that help developers pinpoint the problem. It is a global setting that can be toggled within Kodi, from `System settings > Logging > Debug`:
+
+![Debug logging](https://user-images.githubusercontent.com/284077/50729397-43cfa300-1139-11e9-8c69-c730341cf6b9.png)
 
 ## Why can’t I find feature X in Amazon VOD using PrimeVideo?
 
