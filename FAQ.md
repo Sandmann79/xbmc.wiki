@@ -113,15 +113,15 @@ There have been a number of issues around Amazon and geo-provided content. A few
 
 The API used by the addons currently do not support Amazon Channels. Live channels can be reproduced however, and if they’re not already included in the lists can be added upon request.
 
+## Why can’t I find feature X in Amazon VOD using PrimeVideo?
+
+PrimeVideo support for Amazon VOD has started late after the initial development of the addon. This has resulted in a smaller set of features when using primevideo.com compared to other amazon.TLDs. Features such as video catalog export, adding and removing items from the watchlist, are still unsupported.
+
 ## What is debug logging? / How can I enable debug logging in Kodi?
 
 Debug logging provide additional information that help developers pinpoint the problem. It is a global setting that can be toggled within Kodi, from `System settings > Logging > Debug`:
 
 ![Debug logging](https://user-images.githubusercontent.com/284077/50729397-43cfa300-1139-11e9-8c69-c730341cf6b9.png)
-
-## Why can’t I find feature X in Amazon VOD using PrimeVideo?
-
-PrimeVideo support for Amazon VOD has started late after the initial development of the addon. This has resulted in a smaller set of features when using primevideo.com compared to other amazon.TLDs. Features such as video catalog export, adding and removing items from the watchlist, are still unsupported.
 
 ## Where are Kodi’s logs / Where are the addon’s cache files?
 
