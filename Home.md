@@ -4,3 +4,4 @@ Useful links:
 * [Updating Widevine](https://github.com/Sandmann79/xbmc/blob/master/README.md#inputstream)
 * [Main Readme](https://github.com/Sandmann79/xbmc/blob/master/README.md)
 * [List of planned improvements](https://github.com/Sandmann79/xbmc/projects/1)
+* [Manual Widevine installation](https://github.com/Sandmann79/xbmc/wiki/Manual-Widevine-installation)
