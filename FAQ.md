@@ -42,7 +42,7 @@ The license for each of the addon can be found described inside their respective
 
 The safety of the `Amazon` and `Amazon VOD` addons are comparable to that of a browser on an _uncompromised machine_. Unless you _specifically choose to store your credentials_ (disabled by default), once logged in they’re forgotten and only the session cookies are stored, just like any browser. If your machine _is_ compromised, then the addon is just as vulnerable as any other software running.
 
-If you want to check for yourself, the credentials management is done within the `LogIn` function inside [common.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon/resources/lib/common.py) (`Amazon`) and [network.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/network.py) (`Amazon VOD`).
+If you want to check for yourself, the credentials management is done within the `LogIn` function inside [network.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/network.py) (`Amazon VOD`).
 
 ## I can see `Disable SSL certificate validation` inside the addon settings, should I turn it on?
 
@@ -58,25 +58,19 @@ Finding the appropriate settings combination between Kodi and the Amazon VOD add
 
 ![Subtitle settings](https://user-images.githubusercontent.com/284077/50727734-5f2db480-111f-11e9-90e9-0e444f42b95f.png)
 
-Inside Kodi you will most likely want to either select your language or the `Forced only` option. The `Original language` option has been implemented in the Amazon VOD addon as “The same language selected as the `Preferred audio language`” (from within `Player > Language` Kodi settings).
-
-Inside the Amazon VOD addon, there are also a few options to select which subtitles you want downloaded from the Amazon servers:
-
-* None
-* All
-* From Kodi player language settings
-* From settings, fallback to english
-* From settings, fallback to all
-
-`None` and `All` are self explanatory. `From Kodi player language settings` downloads only subtitles that match Kodi’s settings. The other two options provide a fallback when the selected language is not available. If, for example, you selected Italian as a language but no italian subtitles are available for the selected video, `Fallback to english` will try to download english subtitles, if available, while `Fallback to all` will download every single subtitle language provided by Amazon.
+Inside Kodi you will most likely want to either select your language or the `Forced only` option.
 
 ## How can I play movies in HD/UHD?
 
-Due to some limitations, we/[IS.A](https://github.com/peak3d/inputstream.adaptive) are currently unable to play movies with a resolution greater than 1088x464. Series/shows have no such problem, and can play up to 1920x1080. 4k Ultra HD support is still [under investigation](https://github.com/Sandmann79/xbmc/issues/51).
+Due to some limitations, we/[IS.A](https://github.com/xbmc/inputstream.adaptive) are currently unable to play movies with 4K or higher resolution. HD playback is only possible with a Widevine L1 secured device (mostly Android, e.g. Shield, MiBox), all other devices are limited to SD resolution. 
+
+On Android you can enable the *use android app for 4K videos* at settings. This starts the video in the official prime video app and works only for videos with "UHD", "Ultra HD" or "4K" in the video title.
+
+4k Ultra HD support through IS.A is still [under investigation](https://github.com/Sandmann79/xbmc/issues/51).
 
 ## My video is choppy / My video stutters a lot
 
-Some of the processors in RPis and similar are sometimes too weak to both decrypt the DRM encryption and decode the video at 1080p. Reducing the maximum resolution decoded by [IS.A](https://github.com/peak3d/inputstream.adaptive), or setting a maximum bandwidth, can help reduce the problem significantly. You can test the various resolutions/bandwidths by selecting manual stream selection for IS.A, and this will allow you to manually select the video and audio tracks you want to reproduce from inside the video playback. You can find all these options in the `InputStream Adaptive` general settings:
+Some of the processors in RPis and similar are sometimes too weak to both decrypt the DRM encryption and decode the video. Reducing the maximum resolution decoded by [IS.A](https://github.com/peak3d/inputstream.adaptive), or setting a maximum bandwidth, can help reduce the problem significantly. You can test the various resolutions/bandwidths by selecting manual stream selection for IS.A, and this will allow you to manually select the video and audio tracks you want to reproduce from inside the video playback. You can find all these options in the `InputStream Adaptive` general settings:
 
 ![Max resolution/bandwidth](https://user-images.githubusercontent.com/284077/50727530-76b76e00-111c-11e9-90a2-862dde869715.png)
 
@@ -108,10 +102,6 @@ There have been a number of issues around Amazon and geo-provided content. A few
 * Am I **really, really sure** Kodi is not using that VPN?
 
 90% of connection issues in the past have been about Kodi using network paths it shouldn’t have used, proxy/firewall blocking, DNS lookup errors, SSL spoofing or similar issues. If there’s a mention of connection issues in the logs, you should deeply investigate your network first and foremost.
-
-## Can I watch Amazon Channels?
-
-The API used by the addons currently do not support Amazon Channels. Live channels can be reproduced however, and if they’re not already included in the lists can be added upon request.
 
 ## Why can’t I find feature X in Amazon VOD using PrimeVideo?
 
