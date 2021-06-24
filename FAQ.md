@@ -20,7 +20,6 @@ Video playback:
 * [Widevine library’s ok but videos still don’t play](#widevine-librarys-ok-but-videos-still-dont-play)
 
 Amazon addon features:
-* [Can I watch Amazon Channels?](#can-i-watch-amazon-channels)
 * [Why can’t I find feature X in Amazon VOD using PrimeVideo?](#why-cant-i-find-feature-x-in-amazon-vod-using-primevideo)
 
 Log and cache file locations:
@@ -62,7 +61,7 @@ Inside Kodi you will most likely want to either select your language or the `For
 
 ## How can I play movies in HD/UHD?
 
-Due to some limitations, we/[IS.A](https://github.com/xbmc/inputstream.adaptive) are currently unable to play movies with 4K or higher resolution. HD playback is only possible with a Widevine L1 secured device (mostly Android, e.g. Shield, MiBox), all other devices are limited to SD resolution. 
+Due to some limitations, we/[IS.A](https://github.com/xbmc/inputstream.adaptive) are currently unable to play content with 4K or higher resolution. HD playback is only possible with a Widevine L1 secured device (mostly Android, e.g. Shield, MiBox), all other devices are limited to SD resolution. 
 
 On Android you can enable the *use android app for 4K videos* at settings. This starts the video in the official prime video app and works only for videos with "UHD", "Ultra HD" or "4K" in the video title.
 
