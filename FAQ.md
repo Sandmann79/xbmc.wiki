@@ -20,6 +20,7 @@ Video playback:
 * [Widevine library’s ok but videos still don’t play](#widevine-librarys-ok-but-videos-still-dont-play)
 
 Amazon addon features:
+* [Why are some episodes missing](#why-are-some-episodes-missing)
 * [Why can’t I find feature X in Amazon VOD using PrimeVideo?](#why-cant-i-find-feature-x-in-amazon-vod-using-primevideo)
 
 Log and cache file locations:
@@ -41,7 +42,7 @@ The license for each of the addon can be found described inside their respective
 
 The safety of the `Amazon` and `Amazon VOD` addons are comparable to that of a browser on an _uncompromised machine_. Unless you _specifically choose to store your credentials_ (disabled by default), once logged in they’re forgotten and only the session cookies are stored, just like any browser. If your machine _is_ compromised, then the addon is just as vulnerable as any other software running.
 
-If you want to check for yourself, the credentials management is done within the `LogIn` function inside [network.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/network.py) (`Amazon VOD`).
+If you want to check for yourself, the credentials management is done within the `LogIn` function inside [login.py](https://github.com/Sandmann79/xbmc/blob/master/plugin.video.amazon-test/resources/lib/login.py) (`Amazon VOD`).
 
 ## I can see `Disable SSL certificate validation` inside the addon settings, should I turn it on?
 
@@ -61,11 +62,10 @@ Inside Kodi you will most likely want to either select your language or the `For
 
 ## How can I play movies in HD/UHD?
 
-Due to some limitations, we/[IS.A](https://github.com/xbmc/inputstream.adaptive) are currently unable to play content with 4K or higher resolution. HD playback is only possible with a Widevine L1 secured device (mostly Android, e.g. Shield, MiBox), all other devices are limited to SD resolution. 
+4K/HD playback is only possible with a Widevine L1 secured device (mostly Android, e.g. Shield, MiBox), all other devices are limited to SD resolution. 
+For 4K playback as well as for the Android data source, the device has to be registered once at Amazon. For this, the login has to be performed again.
 
 On Android you can enable the *use android app for 4K videos* at settings. This starts the video in the official prime video app and works only for videos with "UHD", "Ultra HD" or "4K" in the video title.
-
-4k Ultra HD support through IS.A is still [under investigation](https://github.com/Sandmann79/xbmc/issues/51).
 
 ## My video is choppy / My video stutters a lot
 
@@ -102,6 +102,11 @@ There have been a number of issues around Amazon and geo-provided content. A few
 
 90% of connection issues in the past have been about Kodi using network paths it shouldn’t have used, proxy/firewall blocking, DNS lookup errors, SSL spoofing or similar issues. If there’s a mention of connection issues in the logs, you should deeply investigate your network first and foremost.
 
+## Why are some episodes missing
+
+A cache is created in the web data source for menus and video info. While the menu cache is updated at regular intervals, this does not happen for the video info cache. 
+If a season is missing episodes, the cache can be refreshed via the context menu in the season view using the "Refresh" entry.
+
 ## Why can’t I find feature X in Amazon VOD using PrimeVideo?
 
 PrimeVideo support for Amazon VOD has started late after the initial development of the addon. This has resulted in a smaller set of features when using primevideo.com compared to other amazon.TLDs. Features such as video catalog export, adding and removing items from the watchlist, are still unsupported.
@@ -115,19 +120,11 @@ Debug logging provide additional information that help developers pinpoint the p
 ## Where are Kodi’s logs / Where are the addon’s cache files?
 
 Depending on the OS you’re currently using, you can find the appropriate logs here:
-
-```
-%AppData%\Kodi\kodi.log
-~/.kodi/temp/kodi.log
-/storage/.kodi/temp/kodi.log
-```
+[Log file location](https://kodi.wiki/view/Log_file#Log_file_location)
 
 The addons cache/settings files can be found here:
+[Kodi userdata folder](https://kodi.wiki/view/Userdata#Location)/addon_data/<Addon_ID>
 
-```
-%AppData%\Kodi\userdata\addon_data\<addonName>
-~/.kodi/userdata/addon_data/<addonName>
-/storage/.kodi/userdata/addon_data/<addonName>
-```
+Additional log files (JSON/Raw HTML output/Login) are located below the cache/settings folder in the log folder
 
 For example, `Amazon VOD` cache files for PrimeVideo (`PVCatalog<MarkedID>.pvcp` and `PVVideoData<MarketID>.pvdp`) can be found inside `~/.kodi/userdata/addon_data/plugin.video.amazon-test/`, or the relative path appropriate to your OS.
