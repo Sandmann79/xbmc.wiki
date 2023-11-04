@@ -20,7 +20,7 @@ Video playback:
 * [Widevine library’s ok but videos still don’t play](#widevine-librarys-ok-but-videos-still-dont-play)
 
 Amazon addon features:
-* [Why are some episodes missing](#why-are-some-episodes-missing)
+* [Why are some episodes missing?](#why-are-some-episodes-missing)
 * [Why can’t I find feature X in Amazon VOD using PrimeVideo?](#why-cant-i-find-feature-x-in-amazon-vod-using-primevideo)
 
 Log and cache file locations:
@@ -102,10 +102,11 @@ There have been a number of issues around Amazon and geo-provided content. A few
 
 90% of connection issues in the past have been about Kodi using network paths it shouldn’t have used, proxy/firewall blocking, DNS lookup errors, SSL spoofing or similar issues. If there’s a mention of connection issues in the logs, you should deeply investigate your network first and foremost.
 
-## Why are some episodes missing
+## Why are some episodes missing?
 
 A cache is created in the web data source for menus and video info. While the menu cache is updated at regular intervals, this does not happen for the video info cache. 
-If a season is missing episodes, the cache can be refreshed via the context menu in the season view using the "Refresh" entry.
+If a season is missing episodes, the cache can be refreshed via the context menu in the season overview using the "Refresh" entry.
+![Refresh at context menu](https://github.com/Sandmann79/xbmc/assets/4076968/16b48cd6-4d3c-4cc1-9f13-53e94d6d1f8f)
 
 ## Why can’t I find feature X in Amazon VOD using PrimeVideo?
 
